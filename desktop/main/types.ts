@@ -42,6 +42,17 @@ export type Game = {
   playtime: Array<{ seconds: number }>;
 };
 
+export type NewsArticle = {
+  id: string;
+  title: string;
+  description: string;
+  content: string;
+  tags: { id: string; name: string }[];
+  imageObjectId?: string | null;
+  publishedAt: string;
+  author?: { id: string; displayName: string } | null;
+};
+
 export type Collection = {
   id: string;
   name: string;
