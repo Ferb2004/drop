@@ -64,6 +64,7 @@ mod collections;
 mod download_manager;
 mod downloads;
 mod games;
+mod news;
 mod process;
 mod remote;
 mod scheduler;
