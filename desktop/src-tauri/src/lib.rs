@@ -264,6 +264,8 @@ pub fn run() {
             resume_downloads,
             cancel_game,
             uninstall_game,
+            // News
+            fetch_news,
             // Processes
             launch_game,
             kill_game,
