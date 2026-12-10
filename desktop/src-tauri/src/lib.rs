@@ -74,6 +74,7 @@ use client::*;
 use download_manager::*;
 use downloads::*;
 use games::*;
+use news::*;
 use process::*;
 use remote::*;
 use settings::*;
