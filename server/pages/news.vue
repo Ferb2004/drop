@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col lg:flex-row grow">
+  <div class="flex flex-col lg:flex-row grow" :class="{ 'pt-8': isClient }">
     <TransitionRoot as="template" :show="sidebarOpen">
       <Dialog class="relative z-50 lg:hidden" @close="sidebarOpen = false">
         <TransitionChild
@@ -101,6 +101,8 @@ import {
 } from "@headlessui/vue";
 import { Bars3Icon, XMarkIcon } from "@heroicons/vue/24/outline";
 
+const isClient = isClientRequest();
+  
 const news = useNews();
 
 if (!news.value) {
