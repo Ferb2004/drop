@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col lg:flex-row grow">
+  <div class="flex flex-col lg:flex-row grow" :class="{ 'pt-8': isClient }">
     <TransitionRoot as="template" :show="sidebarOpen">
       <Dialog class="relative z-50 lg:hidden" @close="sidebarOpen = false">
         <TransitionChild
@@ -61,7 +61,7 @@
 
     <!-- Static sidebar for desktop -->
     <div
-      class="hidden lg:block lg:inset-y-0 lg:z-50 lg:flex lg:w-72 lg:flex-col lg:border-r-2 lg:border-zinc-800"
+      class="hidden lg:block lg:inset-y-0 lg:z-50 lg:shrink-0 lg:flex lg:w-72 lg:flex-col lg:border-r-2 lg:border-zinc-800"
     >
       <NewsArticleCreateButton />
       <DirectoryNews />
@@ -85,7 +85,7 @@
       </div>
     </div>
 
-    <div class="px-4 py-10 sm:px-6 lg:px-8 lg:py-6 grow">
+    <div class="px-4 py-10 sm:px-6 lg:px-8 lg:py-6 grow min-w-0">
       <NuxtPage :articles="news" />
     </div>
   </div>
@@ -101,6 +101,8 @@ import {
 } from "@headlessui/vue";
 import { Bars3Icon, XMarkIcon } from "@heroicons/vue/24/outline";
 
+const isClient = isClientRequest();
+  
 const news = useNews();
 
 if (!news.value) {
