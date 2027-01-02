@@ -6,6 +6,7 @@ import type { UserACL } from "../internal/acls";
 export const CLIENT_WEBTOKEN_ACLS: UserACL = [
   "read",
   "news:read",
+  "news:create",
   "store:read",
   "object:read",
   "settings:read",
